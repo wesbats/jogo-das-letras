@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo das 3 Letras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    /* Input das 3 letras */
+    .input-letras input {
+      font-size: 24px;
+      text-align: center;
+      width: 120px;
+      padding: 10px;
+      letter-spacing: 10px;
+    }
+
+    /* Botões do alfabeto */
+    .alfabeto {
+      margin: 30px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .alfabeto button {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .alfabeto button:hover {
+      background: #2980b9;
+    }
+
+    .alfabeto button.usada {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    /* Área de texto */
+    .respostas textarea {
+      width: 80%;
+      max-width: 500px;
+      height: 150px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Jogo das 3 Letras</h1>
+
+  <!-- Input -->
+  <div class="input-letras">
+    <input type="text" maxlength="3" placeholder="ABC">
+  </div>
+
+  <!-- Botões do alfabeto -->
+  <div class="alfabeto" id="alfabeto"></div>
+
+  <!-- Área de escrita -->
+  <div class="respostas">
+    <textarea placeholder="Digite suas respostas aqui... (Enter para nova linha)"></textarea>
+  </div>
+
+  <script>
+    const alfabetoDiv = document.getElementById("alfabeto");
+
+    const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    letras.split("").forEach(letra => {
+      const btn = document.createElement("button");
+      btn.textContent = letra;
+
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("usada");
+      });
+
+      alfabetoDiv.appendChild(btn);
+    });
+  </script>
+
+</body>
+</html>
